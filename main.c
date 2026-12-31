@@ -1,31 +1,56 @@
 #include <stdio.h>
 
-void f(int *x, int *y)
+// 2つの整数の値を交換する関数
+void swap_values(int *first, int *second)
 {
-    int t = *x;
-    *x = *y;
-    *y = t;
+    int temporary = *first;
+    *first = *second;
+    *second = temporary;
 }
 
 int main(void)
 {
-    int n, a[100], i, j, k;
-    if (scanf("%d", &n) != 1) return 0;
-    for (i = 0; i < n; i++) scanf("%d", &a[i]);
-    for (i = 0; i < n - 1; i++)
+    int count, numbers[100];
+    int current, search, min_index;
+
+    // 整数の個数と各要素を入力する
+    if (scanf("%d", &count) != 1) return 0;
+
+    for (current = 0; current < count; current++)
     {
-        k = i;
-        for (j = i + 1; j < n; j++)
+        scanf("%d", &numbers[current]);
+    }
+
+    // 選択ソートで整数を昇順に並べ替える
+    for (current = 0; current < count - 1; current++)
+    {
+        min_index = current;
+
+        for (search = current + 1; search < count; search++)
         {
-            if (a[j] < a[k]) k = j;
+            if (numbers[search] < numbers[min_index])
+            {
+                min_index = search;
+            }
         }
-        if (k != i) f(&a[i], &a[k]);
+
+        if (min_index != current)
+        {
+            swap_values(&numbers[current], &numbers[min_index]);
+        }
     }
-    for (i = 0; i < n; i++)
+
+    // 並べ替えた整数を空白区切りで出力する
+    for (current = 0; current < count; current++)
     {
-        printf("%d", a[i]);
-        if (i < n - 1) printf(" ");
+        printf("%d", numbers[current]);
+
+        if (current < count - 1)
+        {
+            printf(" ");
+        }
     }
+
     printf("\n");
     return 0;
 }
